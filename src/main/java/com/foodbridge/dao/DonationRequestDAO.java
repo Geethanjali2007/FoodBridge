@@ -54,7 +54,7 @@ public class DonationRequestDAO {
                 "ON D.DONATION_ID = R.DONATION_ID " +
                 "WHERE R.REQUEST_ID = ? " +
                 "AND D.DONOR_ID = ? " +
-                "FOR UPDATE OF D.ALLOCATED_QUANTITY";
+                "FOR UPDATE OF D";
 
             int donationId;
             double totalQuantity;
