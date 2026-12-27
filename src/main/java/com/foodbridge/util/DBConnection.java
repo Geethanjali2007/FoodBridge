@@ -4,31 +4,35 @@ package com.foodbridge.util;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
 public class DBConnection {
 
+    private static final String URL =
+            System.getenv("DB_URL");
 
-private static final String URL =
-        System.getenv("DB_URL");
+    private static final String USERNAME =
+            System.getenv("DB_USERNAME");
 
-private static final String USERNAME =
-        System.getenv("DB_USERNAME");
-
-private static final String PASSWORD =
-        System.getenv("DB_PASSWORD");
-
+    private static final String PASSWORD =
+            System.getenv("DB_PASSWORD");
 
     public static Connection getConnection()
             throws SQLException {
 
+        if (URL == null || USERNAME == null || PASSWORD == null) {
+            throw new SQLException(
+                "Database environment variables are missing. " +
+                "Check DB_URL, DB_USERNAME and DB_PASSWORD."
+            );
+        }
+
         try {
-            Class.forName("oracle.jdbc.OracleDriver");
+            Class.forName("org.postgresql.Driver");
         } catch (ClassNotFoundException e) {
             throw new SQLException(
-                "Oracle JDBC driver class was not found.", e
+                "PostgreSQL JDBC driver was not found.", e
             );
         }
 
@@ -41,7 +45,8 @@ private static final String PASSWORD =
 
     public static void main(String[] args) {
 
-        String sql = "SELECT USER_ID, FULL_NAME, EMAIL, ROLE FROM USERS";
+        String sql =
+            "SELECT user_id, full_name, email, role FROM users";
 
         try (
             Connection connection = getConnection();
@@ -50,14 +55,26 @@ private static final String PASSWORD =
             ResultSet result = statement.executeQuery()
         ) {
 
-            System.out.println("Database connected successfully!");
+            System.out.println(
+                "PostgreSQL database connected successfully!"
+            );
+
             System.out.println("--------------------------------");
 
             while (result.next()) {
-                System.out.println("User ID: " + result.getInt("USER_ID"));
-                System.out.println("Name: " + result.getString("FULL_NAME"));
-                System.out.println("Email: " + result.getString("EMAIL"));
-                System.out.println("Role: " + result.getString("ROLE"));
+                System.out.println(
+                    "User ID: " + result.getLong("user_id")
+                );
+                System.out.println(
+                    "Name: " + result.getString("full_name")
+                );
+                System.out.println(
+                    "Email: " + result.getString("email")
+                );
+                System.out.println(
+                    "Role: " + result.getString("role")
+                );
+
                 System.out.println("--------------------------------");
             }
 
