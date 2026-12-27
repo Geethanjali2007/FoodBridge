@@ -89,12 +89,11 @@ public class DonationDAO {
         List<Donation> donations = new ArrayList<>();
 
         String sql =
-            "SELECT * FROM DONATIONS " +
-            "WHERE STATUS IN ('AVAILABLE', 'REQUESTED', 'APPROVED') " +
-            "AND EXPIRY_TIME > SYSDATE " +
-            "AND QUANTITY > ALLOCATED_QUANTITY " +
-            "ORDER BY EXPIRY_TIME ASC";
-
+    "SELECT * FROM DONATIONS " +
+    "WHERE STATUS IN ('AVAILABLE', 'REQUESTED', 'APPROVED') " +
+    "AND EXPIRY_TIME > CURRENT_TIMESTAMP " +
+    "AND QUANTITY > ALLOCATED_QUANTITY " +
+    "ORDER BY EXPIRY_TIME ASC";
         try (Connection connection = DBConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet rs = statement.executeQuery()) {
